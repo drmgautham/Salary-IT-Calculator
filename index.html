@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salary &amp; Income Tax Calculator FY 2026–27</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Salary"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#000000">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0b0b0b;--tx:#e8ebef;--mut:#98a2b3;--bd:#262626;--ac:#5b9bff;--ok:#4ade80;--bad:#f87171;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#0b0b0b;--tx:#e8ebef;--mut:#98a2b3;--bd:#2a313a;--ac:#5b9bff;--ok:#4ade80;--bad:#f87171}}
+:root[data-theme="dark"]{--bg:#000;--card:#0b0b0b;--tx:#e8ebef;--mut:#98a2b3;--bd:#2a313a;--ac:#5b9bff;--ok:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:14px;max-width:640px;margin:auto}
+h1{font-size:19px;margin:4px 0 2px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:0 0 8px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{display:block;font-size:12px;color:var(--mut)}
+input{width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:15px}
+.r{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--bd)}
+.r:last-child{border-bottom:0}.r span:last-child{font-variant-numeric:tabular-nums}
+.t{font-weight:700}.big{font-size:22px;color:var(--ok);font-weight:700}
+.neg{color:var(--bad)}.note{font-size:12px;color:var(--mut);margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.tile{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px}.tile .big{font-size:16px;margin-top:2px}
+#splash{position:fixed;inset:0;z-index:99;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:spo .45s ease 1.4s forwards}
+#splash .ic{animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+#splash .ic2{display:flex;gap:16px;font-size:26px}#splash .ic2 span{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}#splash .ic2 span:nth-child(1){animation-delay:.35s}#splash .ic2 span:nth-child(2){animation-delay:.5s}#splash .ic2 span:nth-child(3){animation-delay:.65s}
+#splash .tt{font-size:17px;font-weight:600;color:var(--tx);animation:up .6s ease .3s both}
+#splash .bar{width:120px;height:3px;border-radius:2px;background:var(--bd);overflow:hidden}#splash .bar i{display:block;height:100%;background:var(--ac);transform:translateX(-100%);animation:ld 1.2s ease .1s forwards}
+@keyframes spo{to{opacity:0;visibility:hidden}}@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}@keyframes up{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}@keyframes ld{to{transform:none}}@keyframes pin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#p1,#p2,#p3,#p4{animation:pin .28s ease}.tiles,.tabs,h1,.sub{animation:up .5s ease 1.2s both}.tab{transition:background .2s,color .2s,border-color .2s}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tab{flex:1;padding:9px 4px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-size:13px}.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}[hidden]{display:none!important}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px 6px;text-align:right;border-bottom:1px solid var(--bd)}th:first-child,td:first-child{text-align:left}
+</style></head><body>
+<div id="splash"><img class="ic" alt="" src="icon.png" style="width:150px;height:auto"><div class="tt">Salary Calculator</div><div class="bar"><i></i></div></div>
+<h1>Salary &amp; Income Tax Calculator</h1>
+<div class="sub">Assistant Surgeon · Pay Band 3 · Grade Pay ₹5,400 · Level 12<br>Monthly salary slip with income tax under the New Regime, FY 2026–27</div>
+
+<div class="tiles"><div class="tile"><label>Gross salary</label><div class="big" id="gr" style="color:var(--ac)"></div></div><div class="tile"><label>Take-home</label><div class="big" id="net"></div></div><div class="tile"><label>Savings</label><div class="big" id="sav"></div></div></div>
+<div class="tabs"><button class="tab on" data-t="p1">Salary</button><button class="tab" data-t="p2">Expenses</button><button class="tab" data-t="p3">Projection</button><button class="tab" data-t="p4">DA</button><button class="tab" data-t="p5">Sync</button></div>
+<div id="p1">
+<div class="card"><h2>Pay details (inputs)</h2><div class="g" id="in1"></div></div>
+<div class="card"><h2>Statutory deductions (inputs)</h2><div class="g" id="in2"></div></div>
+<div class="card"><h2>Tax settings (yearly)</h2><div class="g" id="in3"></div></div>
+
+<div class="card"><h2>Pay details (monthly)</h2><div id="sal"></div></div>
+<div class="card"><h2>Statutory deductions (monthly)</h2><div id="ded"></div></div>
+<div class="card"><h2>Annual taxable income &amp; tax</h2><div id="tax"></div><div class="tw"><table id="slab"></table></div>
+<div class="note">Rebate u/s 87A makes income up to ₹12,00,000 tax-free, with marginal relief just above. Surcharge is not applied (applies only above ₹50 lakh). Your own 10% CPS contribution is not deductible in the new regime, and the government’s matching contribution nets to zero (taxed, then deducted u/s 80CCD(2)).</div></div>
+</div>
+<div id="p2" hidden>
+<div class="card"><h2>Monthly expenses (inputs)</h2><div class="g" id="ex"></div></div>
+<div class="card"><h2>Expenses &amp; savings (monthly)</h2><div id="exs"></div></div>
+</div>
+<div id="p3" hidden>
+<div class="card"><h2>Basic pay projection (7th CPC, Tamil Nadu)</h2><div class="tw"><table id="proj"></table></div><div class="note">Tap a row to load that basic pay into the calculator. Figures use your current DA %, allowances, deductions and expenses for every year (monthly values), so they will shift when DA changes. *2026 basic of ₹77,700 is ₹73,200 plus PG increments.</div></div>
+</div>
+<div id="p4" hidden>
+<div class="card"><h2>DA history (rate from effective date)</h2><div class="g" style="margin-bottom:10px"><div><label>Effective from</label><input type="date" id="dd"></div><div><label>DA %</label><input type="number" inputmode="decimal" id="dr" placeholder="e.g. 65"></div></div><button class="tab on" id="dadd" style="width:100%;margin-bottom:6px">Add revision</button><div class="note" id="dam" style="margin:0 0 10px"></div><div class="tw"><table id="dat"></table></div><div class="note" id="dan"></div></div>
+</div>
+<div id="p5" hidden>
+<div class="card"><h2>GitHub Gist sync</h2><label>GitHub token (gist permission)</label><input type="password" id="gt" placeholder="ghp_… or github_pat_…" autocomplete="off"><label style="margin-top:8px">Gist ID (leave blank to create one)</label><input type="text" id="gi" autocomplete="off"><button class="tab on" id="gc" style="width:100%;margin-top:10px">Connect &amp; sync</button><div class="note" id="gs"></div><div class="note">Create a token at github.com/settings/tokens with only the “gist” permission. Use the same token and Gist ID on every device. The token is stored only in this browser. A secret gist is not listed publicly, but anyone with its link can read it. Changes appear on other devices within about 15 seconds.</div></div>
+</div>
+<script>
+const F=[["Basic pay",77700,"basic"],["DA %",63,"da"],["HRA",4300,"hra"],["CCA",720,"cca"],["Special pay",900,"sp"],["Medical allowance",300,"med"],["NPA",1000,"npa"],["Rural allowance",2100,"rur"],["PG allowance",9000,"pg"],["CPS % of (Basic+DA)",10,"cps"],["NHIS",390,"nhis"],["FBF",110,"fbf"],["SPF",70,"spf"],["Corpus fund",100,"cf"],["DCF",500,"dcf"],["Standard deduction (yearly)",75000,"std"],["Other tax-free yearly deduction",0,"oth"]];
+const v={};const G=k=>["cps","nhis","fbf","spf","cf","dcf"].includes(k)?"in2":["std","oth"].includes(k)?"in3":"in1";
+F.forEach(([l,d,k])=>{const w=document.createElement("div");w.innerHTML=`<label>${l}</label><input type="number" inputmode="decimal" id="${k}" value="${d}">`;document.getElementById(G(k)).appendChild(w);w.querySelector("input").oninput=calc});
+const E=[["House rent",17000],["School fees",17000],["LIC",6900],["Groceries",10000],["Electricity",500],["Car fuel",3000],["Bike fuel",1500]];
+E.forEach(([l,d],i)=>{const w=document.createElement("div");w.innerHTML=`<label>${l}</label><input type="number" inputmode="decimal" id="e${i}" value="${d}">`;document.getElementById("ex").appendChild(w);w.querySelector("input").oninput=calc});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));["p1","p2","p3","p4","p5"].forEach(i=>document.getElementById(i).hidden=i!==b.dataset.t)});
+const D=[["1 Jan 2016",0],["1 Jul 2016",2],["1 Jan 2017",4],["1 Jul 2017",5],["1 Jan 2018",7],["1 Jul 2018",9],["1 Jan 2019",12],["1 Jul 2019",17],["1 Jul 2021",31],["1 Jan 2022",34],["1 Jul 2022",38],["1 Jan 2023",42],["1 Jul 2023",46],["1 Jan 2024",50],["1 Jul 2024",53],["1 Jan 2025",55],["1 Jul 2025",58],["1 Jan 2026",60],["1 Jul 2026",63]];
+function renderDA0(){const mx=D[D.length-1][1];let h="<tr><th>Effective from</th><th>DA</th><th>Rise</th><th style=\"width:35%\"></th></tr>";for(let i=D.length-1;i>=0;i--){const [d,r]=D[i],up=i?r-D[i-1][1]:0;h+=`<tr data-d="${r}" style="cursor:pointer${r==v.da?";background:var(--bd);font-weight:700":""}"><td>${d}</td><td>${r}%</td><td>${i?"+"+up:"–"}</td><td><div style="height:8px;border-radius:4px;background:var(--ac);width:${r/mx*100}%"></div></td></tr>`}const t=document.getElementById("dat");t.innerHTML=h;t.querySelectorAll("tr[data-d]").forEach(x=>x.onclick=()=>{document.getElementById("da").value=x.dataset.d;calc();document.querySelector(".tab").click()});document.getElementById("dan").textContent="DA has risen "+mx+" points since Jan 2016 (0% to "+mx+"%), in "+(D.length-1)+" revisions. No revision is listed between Jul 2019 and Jul 2021, so the Jul 2021 rise (+14) covers that gap. Rise is in percentage points. Tap a row to apply that DA in the calculator."}
+const MO="JanFebMarAprMayJunJulAugSepOctNovDec";let X=[];try{X=JSON.parse(localStorage.getItem("daX")||"[]")}catch(e){}
+const svX=()=>{try{localStorage.setItem("daX",JSON.stringify(X))}catch(e){}cloudSave()};
+const tmD=s=>{const[a,b,c]=s.split(" ");return new Date(+c,MO.indexOf(b)/3,+a).getTime()};
+function renderDA(){const L=D.map(([d,r])=>({d,r,t:tmD(d)})).concat(X.map(([iso,r],i)=>{const q=new Date(iso+"T00:00:00");return{d:q.getDate()+" "+MO.substr(q.getMonth()*3,3)+" "+q.getFullYear(),r,t:q.getTime(),x:i}})).sort((a,b)=>a.t-b.t);const mx=Math.max(...L.map(e=>e.r));let h="<tr><th>Effective from</th><th>DA</th><th>Rise</th><th style='width:30%'></th></tr>";for(let i=L.length-1;i>=0;i--){const e=L[i],up=i?e.r-L[i-1].r:0;h+=`<tr data-d="${e.r}" style="cursor:pointer${e.r==v.da?";background:var(--bd);font-weight:700":""}"><td>${e.d}${e.x!==undefined?` <button data-x="${e.x}" style="border:0;background:none;color:var(--bad);font-size:15px">×</button>`:""}</td><td>${e.r}%</td><td>${i?(up>=0?"+":"")+up:"–"}</td><td><div style="height:8px;border-radius:4px;background:var(--ac);width:${mx?e.r/mx*100:0}%"></div></td></tr>`}const t=document.getElementById("dat");t.innerHTML=h;t.querySelectorAll("tr[data-d]").forEach(x=>x.onclick=()=>{document.getElementById("da").value=x.dataset.d;calc();document.querySelector(".tab").click()});t.querySelectorAll("button[data-x]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();X.splice(+b.dataset.x,1);svX();renderDA()});document.getElementById("dan").textContent="DA has risen "+(L[L.length-1].r-L[0].r)+" points since "+L[0].d+", in "+(L.length-1)+" revisions. Rise is in percentage points. Tap a row to apply that DA in the calculator. Revisions you add (marked ×) are saved automatically."}
+document.getElementById("dadd").onclick=()=>{const d=document.getElementById("dd").value,r=parseFloat(document.getElementById("dr").value),m=document.getElementById("dam");if(!d||isNaN(r)||r<0){m.textContent="Enter both a date and a DA rate.";return}X.push([d,r]);svX();document.getElementById("dr").value="";m.textContent="Added. Tap its row to apply it in the calculator.";renderDA()};
+const P=[["Assistant Surgeon","PB 3 · GP 5,400",[[2017,56100],[2018,57800],[2019,59500],[2020,61300],[2021,63100],[2022,65000],[2023,67000],[2024,69000],[2025,71100]]],["Senior Assistant Surgeon (8 yrs)","GP 5,700",[[2026,77700,1],[2027,81200],[2028,83600],[2029,86100],[2030,88700],[2031,91400],[2032,94100]]],["Civil Surgeon (15 yrs)","GP 6,600",[[2033,101000],[2034,104000]]],["Senior Civil Surgeon (17 yrs)","GP 7,600",[[2035,112100],[2036,115500],[2037,119000]]],["Chief Civil Surgeon (20 yrs)","PB 4 · GP 8,700",[[2038,123100],[2039,126800],[2040,130600],[2041,134500],[2042,138500],[2043,142700],[2044,147000],[2045,151400],[2046,155900],[2047,160600],[2048,165400],[2049,170400],[2050,175500]]]];
+function calcFor(b){const da=Math.round(b*v.da/100),bd=b+da,al=v.hra+v.cca+v.sp+v.med+v.npa+v.rur+v.pg,g=bd+al,ded=Math.round(bd*v.cps/100)+v.nhis+v.fbf+v.spf+v.cf+v.dcf,ti=Math.max(0,g*12-v.std-v.oth);let t=0,p=0;[[4e5,0],[8e5,.05],[12e5,.1],[16e5,.15],[2e6,.2],[24e5,.25],[1/0,.3]].forEach(([h,r])=>{t+=Math.max(0,Math.min(ti,h)-p)*r;p=h});t=ti<=12e5?0:Math.min(t,ti-12e5);const m=Math.round(t*1.04/12);return{g,m,n:g-ded-m}}
+function renderP(){const fn=n=>Math.round(n).toLocaleString("en-IN");const te=E.reduce((a,e,i)=>a+(parseFloat(document.getElementById("e"+i).value)||0),0);let h="<tr><th>Year</th><th>Basic</th><th>Gross</th><th>Tax/mo</th><th>Net</th><th>Savings</th></tr>";P.forEach(([n,gp,rows])=>{h+=`<tr><td colspan="6" style="text-align:left;font-weight:700;color:var(--ac);padding-top:10px">${n} · ${gp}</td></tr>`;rows.forEach(([y,b,nt])=>{const c=calcFor(b);h+=`<tr data-b="${b}" style="cursor:pointer${b==v.basic?";background:var(--bd);font-weight:700":""}"><td>${y}${nt?"*":""}</td><td>${fn(b)}</td><td>${fn(c.g)}</td><td>${fn(c.m)}</td><td>${fn(c.n)}</td><td>${fn(c.n-te)}</td></tr>`})});const t=document.getElementById("proj");t.innerHTML=h;t.querySelectorAll("tr[data-b]").forEach(r=>r.onclick=()=>{document.getElementById("basic").value=r.dataset.b;calc();document.querySelector(".tab").click()})}
+const fm=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const row=(a,b,c="")=>`<div class="r ${c}"><span>${a}</span><span>${b}</span></div>`;
+function calc(){
+F.forEach(([l,d,k])=>v[k]=parseFloat(document.getElementById(k).value)||0);
+const da=Math.round(v.basic*v.da/100), bd=v.basic+da;
+const al=v.hra+v.cca+v.sp+v.med+v.npa+v.rur+v.pg, gross=bd+al;
+const cps=Math.round(bd*v.cps/100), ded=cps+v.nhis+v.fbf+v.spf+v.cf+v.dcf;
+const ann=gross*12, ti=Math.max(0,ann-v.std-v.oth);
+const S=[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[Infinity,.30]];
+let prev=0,tax=0,rows="<tr><th>Slab</th><th>Income</th><th>Rate</th><th>Tax</th></tr>";
+S.forEach(([hi,r])=>{const a=Math.max(0,Math.min(ti,hi)-prev);if(a>0||prev==0){const t=a*r;tax+=t;rows+=`<tr><td>${fm(prev)}–${hi==Infinity?"above":fm(hi)}</td><td>${fm(a)}</td><td>${r*100}%</td><td>${fm(t)}</td></tr>`}prev=hi});
+let rebate=0;
+if(ti<=1200000){rebate=tax;}else if(tax>ti-1200000){rebate=tax-(ti-1200000);}
+const after=tax-rebate, cess=after*.04, total=Math.round(after+cess), mt=Math.round(total/12);
+document.getElementById("slab").innerHTML=rows;
+document.getElementById("sal").innerHTML=
+row("Basic pay",fm(v.basic))+row(`DA (${v.da}%)`,fm(da))+row("HRA",fm(v.hra))+row("CCA",fm(v.cca))+row("Special pay",fm(v.sp))+row("Medical allowance",fm(v.med))+row("NPA",fm(v.npa))+row("Rural allowance",fm(v.rur))+row("PG allowance",fm(v.pg))+
+row("Gross salary",fm(gross),"t");
+document.getElementById("ded").innerHTML=
+row(`CPS (${v.cps}% of ${fm(bd)})`,"− "+fm(cps),"neg")+row("NHIS","− "+fm(v.nhis),"neg")+row("FBF","− "+fm(v.fbf),"neg")+row("SPF","− "+fm(v.spf),"neg")+row("Corpus fund","− "+fm(v.cf),"neg")+row("DCF","− "+fm(v.dcf),"neg")+
+row("Total deductions (before tax)","− "+fm(ded),"t neg")+
+row("Income tax + cess (monthly)","− "+fm(mt),"neg")+
+row("Net pay","<b>"+fm(gross-ded-mt)+"</b>","t");
+document.getElementById("tax").innerHTML=
+row("Annual gross salary (12 × "+fm(gross)+")",fm(ann))+row("Less: standard deduction","− "+fm(v.std+v.oth))+row("Taxable income",fm(ti),"t")+
+row("Tax as per slabs",fm(tax))+row("Less: rebate 87A / marginal relief","− "+fm(rebate))+row("Tax after rebate",fm(after))+row("Health &amp; education cess (4%)",fm(cess))+
+row("Total annual tax",fm(total),"t")+row("Monthly deduction (÷ 12)",fm(mt),"t");
+const netp=gross-ded-mt;
+document.getElementById("gr").textContent=fm(gross);renderP();renderDA();saveS();
+document.getElementById("net").textContent=fm(netp);
+const ev=E.map((e,i)=>parseFloat(document.getElementById("e"+i).value)||0), te=ev.reduce((a,b)=>a+b,0), sv=netp-te;
+const se=document.getElementById("sav");se.textContent=fm(sv);se.style.color=sv<0?"var(--bad)":"";
+document.getElementById("exs").innerHTML=E.map((e,i)=>row(e[0],fm(ev[i]))).join("")+row("Total expenses",fm(te),"t")+row("Net take-home",fm(netp))+row("Savings",fm(sv),"t"+(sv<0?" neg":""))+row("Savings rate (of take-home)",(netp>0?(sv/netp*100).toFixed(1):"0.0")+"%")+row("Yearly savings (× 12)",fm(sv*12));
+}
+const ids=[...F.map(f=>f[2]),...E.map((e,i)=>"e"+i)];
+function saveS(){try{const o={};ids.forEach(i=>o[i]=document.getElementById(i).value);localStorage.setItem("salSave",JSON.stringify(o))}catch(e){}cloudSave()}
+try{const o=JSON.parse(localStorage.getItem("salSave")||"{}");ids.forEach(i=>{if(o[i]!==undefined)document.getElementById(i).value=o[i]})}catch(e){}
+const GK="gistCfg";let cfg={};try{cfg=JSON.parse(localStorage.getItem(GK)||"{}")}catch(e){}
+let lastT=+(localStorage.getItem("gistT")||0),sTimer,busy=false,applying=false;
+const FN="salary-data.json";
+const gh=(p,o={})=>fetch("https://api.github.com"+p,{...o,cache:"no-store",headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+cfg.token,"Content-Type":"application/json"}});
+const payload=()=>({v:Object.fromEntries(ids.map(i=>[i,document.getElementById(i).value])),x:X,t:Date.now()});
+function st(m,bad){const e=document.getElementById("gs");e.textContent=m;e.style.color=bad?"var(--bad)":"var(--mut)"}
+function cloudSave(){if(!cfg.token||!cfg.id||applying)return;clearTimeout(sTimer);sTimer=setTimeout(push,800)}
+async function push(){try{const p=payload();const r=await gh("/gists/"+cfg.id,{method:"PATCH",body:JSON.stringify({files:{[FN]:{content:JSON.stringify(p)}}})});if(!r.ok)throw new Error(r.status);lastT=p.t;localStorage.setItem("gistT",lastT);st("Synced "+new Date().toLocaleTimeString())}catch(e){st("Sync failed ("+e.message+"). Will retry on next change.",1)}}
+async function pull(){if(!cfg.token||!cfg.id||busy)return;busy=true;try{const r=await gh("/gists/"+cfg.id);if(!r.ok)throw new Error(r.status);const j=await r.json();const f=j.files&&j.files[FN];if(!f){await push();return}const d=JSON.parse(f.content);if(d.t>lastT){applying=true;try{const o=d.v||{};ids.forEach(i=>{const el=document.getElementById(i);if(o[i]!==undefined&&el!==document.activeElement)el.value=o[i]});if(Array.isArray(d.x)){X=d.x;try{localStorage.setItem("daX",JSON.stringify(X))}catch(e){}}lastT=d.t;localStorage.setItem("gistT",lastT);calc()}finally{applying=false}}st("Synced "+new Date().toLocaleTimeString())}catch(e){st("Sync failed ("+e.message+"). Check token and Gist ID.",1)}finally{busy=false}}
+async function initSync(){if(!cfg.token)return;if(!cfg.id){try{const p=payload();const r=await gh("/gists",{method:"POST",body:JSON.stringify({description:"Salary calculator data",public:false,files:{[FN]:{content:JSON.stringify(p)}}})});if(!r.ok)throw new Error(r.status);const j=await r.json();cfg.id=j.id;localStorage.setItem(GK,JSON.stringify(cfg));document.getElementById("gi").value=cfg.id;lastT=p.t;localStorage.setItem("gistT",lastT);st("Created gist "+cfg.id+". Enter this Gist ID on your other devices.")}catch(e){st("Could not create gist ("+e.message+"). Check the token has the gist permission.",1)}}else await pull()}
+document.getElementById("gt").value=cfg.token||"";document.getElementById("gi").value=cfg.id||"";
+document.getElementById("gc").onclick=()=>{cfg={token:document.getElementById("gt").value.trim(),id:document.getElementById("gi").value.trim()};if(!cfg.token){st("Enter your GitHub token.",1);return}localStorage.setItem(GK,JSON.stringify(cfg));st("Connecting…");initSync()};
+setInterval(pull,15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});
+initSync();
+calc();
+</script></body></html>
